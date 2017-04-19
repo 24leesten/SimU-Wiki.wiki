@@ -1,0 +1,68 @@
+Please read the [Adding an application to the SimU framework](https://docs.google.com/document/d/10ijJr1fAnSYporwJhghTi4CiLeWU_iXqVjMnNmkwLNU/edit?usp=sharing) tutorial before starting this guide. This guide is meant to show a few of the aspects of adding a package to SimU that were not covered in the former guide.  
+  
+In this tutorial we will add the Sudoku Solver to the SimU framework. All the needed code and files can be found on this git [repository](https://github.com/24leesten/sudoku).  
+  
+The first thing to note is that this java application already outputs everything to OUTPUT.txt correctly. There are 3 files that you will need to download to your computer from the git repository to get this application running:  
+  
+- sudoku.jar: The executable jar file  
+- css/sudoku.css: The css to display the results  
+- res/test.csv (This file is necessary unless you want to create your own)
+  
+The first thing you will want to do is create the folder for your package ation in packages. You can use this [UUID generator](https://www.uuidgenerator.net/version4) in order to generate the uuid for your package.  
+  
+In your package folder create two files:  
+  
+ - assets
+ - src
+  
+Place the sudoku.jar file in your src folder and the sudoku.css file in your assets folder.  
+  
+Now you need to create your simulation file. Since an executable jar file is called using a java command it is easier to create a small wrapper script to run the sudoku solver. Your script should look something like the following:  
+  
+    simulation
+    #!/bin/python
+    import os
+    import sys
+    
+    print("running")
+    cmd = "java -jar src/sudoku.jar " + sys.argv[1]
+    os.system(cmd)
+  
+This file will take in the parameter that we will define later. It will then plug in that parameter to the command line argument and call it.  
+  
+Note: Java and Python must be working on your SAM server. You may also need to add execute permissions to the file.  
+  
+You may be wondering what the sudoku.css file is. This is the css that will format your html when you display it after the simulation has run. You may recall that when sending HTML across a network the json will look something like this:  
+  
+    HTML
+    {
+    "type" : "html",
+    "html" : string,
+    "required_files" : array  
+    # This is an array of strings that are relative file paths
+    # for any file required by the html (i.e., css, javascript, img, …).
+    }
+  
+If our situation the required files line will read:  
+
+    "required_files" : ["sudoku.css"]
+  
+Note: You the json is already generated for this example. The above is just to demonstrate how it is done.  
+  
+Now we need to create the config file. Remember the config file is written in json, and basically describes execution options and any parameters for your application. The full spec can be found [here](sim config format). In this example the only thing we need to do is add a parameter. To do this we add the parameter to the appropriate section. It will look like this:  
+
+
+    sim.cfg
+    {
+      "cmd" : true,
+      "preprocessing": false,
+      "postprocessing": false,
+      "parameters":{
+        "filename":{
+        "type":"file",
+        "flag":"",
+        "order":1
+      }
+    }
+
+Now add your package to the database and you are good to go.  
