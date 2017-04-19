@@ -11,7 +11,7 @@ SimU is a framework and content management system for scientists and engineers l
 [Simulation Application Manager](sam)  
 
 ## Protocols
-[Simulation Configuration Protocol](sim config format)  
+[Simulation Configuration Protocol](sim_config_format)  
 [Simulation Management Protocol](smp)  
 [Simulation Output Protocol](sop) 
 
