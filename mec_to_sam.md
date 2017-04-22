@@ -18,5 +18,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;16 Bytes - Run UUID  
   
 ## Add sim control: chr(3)  
+&nbsp;&nbsp;&nbsp;&nbsp;Not Yet Implemented
   
 ## Remove sim control: chr(4)  
+&nbsp;&nbsp;&nbsp;&nbsp;Not Yet Implemented
