@@ -1,6 +1,6 @@
 # Simulation Application Manager (SAM)
 
-The Simulation Application Manager is typically contained on a remote server (Though this is not necessary). It holds the Applications and runs them upon request form the Master Execution Controller (MEC). Communication between the SAM and the MEC is accomplished via  the [Simulation Management Protocol (SMP)](smp). Within the SAM there are many pieces that help it to run simulation and return the results that the user might desire.  
+The Simulation Application Manager is typically contained on a remote server (though this is not necessary). It holds the Applications and runs them upon request form the Master Execution Controller (MEC). Communication between the SAM and the MEC is accomplished via  the [Simulation Management Protocol (SMP)](smp). Within the SAM there are many pieces that help it to run simulations and return the results that the user might desire.  
 
 ## Structure  
 
