@@ -7,7 +7,6 @@ SimU is a framework and content management system for scientists and engineers l
 ## Documentation
 
 [Master Execution Controller](mec)  
-[Models](models)  
 [Simulation Application Manager](sam)  
 
 ## Protocols
