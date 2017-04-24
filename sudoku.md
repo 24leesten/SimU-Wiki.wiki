@@ -43,27 +43,37 @@ You may be wondering what the sudoku.css file is. This is the css that will form
     # for any file required by the html (i.e., css, javascript, img, …).
     }
   
-If our situation the required files line will read:  
+In our situation the required files line will read:  
 
     "required_files" : ["sudoku.css"]
   
 Note: You the json is already generated for this example. The above is just to demonstrate how it is done.  
   
-Now we need to create the config file. Remember the config file is written in json, and basically describes execution options and any parameters for your application. The full spec can be found [here](sim config format). In this example the only thing we need to do is add a parameter. To do this we add the parameter to the appropriate section. It will look like this:  
+Now we need to create the config file. Remember the config file is written in json, and basically describes execution options and any parameters for your application. The full spec can be found [here](sim_config_format). In this example the only thing we need to do is add a parameter. To do this we add the parameter to the appropriate section. It will look like this:  
 
 
     sim.cfg
     {
       "cmd" : true,
       "preprocessing": false,
-      "postprocessing": false,
-      "parameters":{
-        "filename":{
-        "type":"file",
-        "flag":"",
-        "order":1
+      "postprocessing": true,
+      "save_data": false,
+      "pre_params" : {
+        "outfile" : {
+          "type" : "str",
+          "flag" : "-o",
+          "order" : 1
+        }
+      },
+      "params":{
+        "filename": {
+        "type": "file",
+        "flag": "",
+        "order": 1
+        }
       }
     }
+
 
 Next we must add the parameter to the website database as well so it will show in the form. To do this you will need to interact with a few tables. These are the tables we will be interacting with:
 
@@ -87,4 +97,17 @@ The Package table is the table that houses the main information for the Simulati
 
 The next table you will have to add to is Parameter. This table tells what parameters your simulation requires. Here the the required values are:
 
--
+- name (str)
+    - "csv_file"
+- type (str)
+    - "FLE"
+- required (boolean)
+    - TRUE
+- display_order (int)
+    - 1
+- package_id (UUID)
+    - the UUID of the Sudoku simulation
+- label
+    - "CSV File"
+
+The other two tables are not actually needed for this simulation. Once you have added this information to the database you should be good to go.
