@@ -65,4 +65,22 @@ Now we need to create the config file. Remember the config file is written in js
       }
     }
 
-Now add your package to the database and you are good to go.  
+Next we must add the parameter to the website database as well so it will show in the form. To do this you will need to interact with a few tables. These are the tables we will be interacting with:
+
+- Package
+- Parameter
+- Option
+- OptionChildParameter
+
+To add the relevant information to the database you will either need admin access to your SimU Site or you will need to be able to access the database directly for your SimU site. This tutorial assumes you have admin access and will walk you through the necessary steps using the admin site.
+
+Once you have logged in as admin click on your name/email. In the drop down you will see a link to the admin site. Click on it. Once you are in the admin site you will have access to all the tables you need to edit.
+
+The Package table is the table that houses the main information for the Simulation you are trying to upload. All you truly need to add to this table is:
+
+- Simulation UUID (Str)
+    - The simulation UUID you got earlier
+- Simulation name (str)
+    - "Sudoku"
+- public status (boolean)
+    - TRUE or False
