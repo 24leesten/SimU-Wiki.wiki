@@ -87,4 +87,17 @@ The Package table is the table that houses the main information for the Simulati
 
 The next table you will have to add to is Parameter. This table tells what parameters your simulation requires. Here the the required values are:
 
--
+- name (str)
+    - "csv_file"
+- type (str)
+    - "FLE"
+- required (boolean)
+    - TRUE
+- display_order (int)
+    - 1
+- package_id (UUID)
+    - the UUID of the Sudoku simulation
+- label
+    - "CSV File"
+
+The other two tables are not actually needed for this simulation. Once you have added this information to the database you should be good to go.
