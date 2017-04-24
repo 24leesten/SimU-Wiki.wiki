@@ -76,11 +76,15 @@ To add the relevant information to the database you will either need admin acces
 
 Once you have logged in as admin click on your name/email. In the drop down you will see a link to the admin site. Click on it. Once you are in the admin site you will have access to all the tables you need to edit.
 
-The Package table is the table that houses the main information for the Simulation you are trying to upload. All you truly need to add to this table is:
+The Package table is the table that houses the main information for the Simulation you are trying to upload. All you truly need to add to this table are:
 
-- Simulation UUID (Str)
+- id (UUID)
     - The simulation UUID you got earlier
-- Simulation name (str)
+- label (str)
     - "Sudoku"
-- public status (boolean)
+- public (boolean)
     - TRUE or False
+
+The next table you will have to add to is Parameter. This table tells what parameters your simulation requires. Here the the required values are:
+
+-
