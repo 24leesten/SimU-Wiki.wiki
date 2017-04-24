@@ -19,3 +19,4 @@ SimU is a framework and content management system for scientists and engineers l
 [Hello World](hello_World)  
 [Hook in a SAM](hook_in_sam)  
 [Sudoku](sudoku)  
+[Admin Site](https://docs.google.com/document/d/1uzV8qyq05TE770AHDVHcvu5ie2yTokiThjdMQAgyC2c/edit#)
