@@ -49,7 +49,7 @@ In our situation the required files line will read:
   
 Note: You the json is already generated for this example. The above is just to demonstrate how it is done.  
   
-Now we need to create the config file. Remember the config file is written in json, and basically describes execution options and any parameters for your application. The full spec can be found [here](sim config format). In this example the only thing we need to do is add a parameter. To do this we add the parameter to the appropriate section. It will look like this:  
+Now we need to create the config file. Remember the config file is written in json, and basically describes execution options and any parameters for your application. The full spec can be found [here](sim_config_format). In this example the only thing we need to do is add a parameter. To do this we add the parameter to the appropriate section. It will look like this:  
 
 
     sim.cfg
