@@ -93,7 +93,16 @@ The Package table is the table that houses the main information for the Simulati
 - label (str)
     - "Sudoku"
 - public (boolean)
-    - TRUE or False
+    - TRUE or FALSE
+
+NOTE: Here is the SQL command if you want to do it that way. Don't forget to replace the UUID:
+
+    INSERT INTO website_package
+    VALUES ('d5980e92-875c-4dd9-8b3f-715a364ce060', 
+            'Sudoku', 
+            'A Sudoku example', 
+            NULL, 
+            false)
 
 The next table you will have to add to is Parameter. This table tells what parameters your simulation requires. Here the the required values are:
 
@@ -109,5 +118,22 @@ The next table you will have to add to is Parameter. This table tells what param
     - the UUID of the Sudoku simulation
 - label
     - "CSV File"
+
+NOTE: Here is the SQL command if you want to do it that way. Don't forget to replace the UUID:
+
+    INSERT INTO website_parameter
+    VALUES ('csv_file', 
+            'FLE', 
+            true, 
+            NULL, 
+            1,
+            NULL,
+            NULL,
+            NULL,
+            'd5980e92-875c-4dd9-8b3f-715a364ce060',
+            'CSV File',
+            NULL,
+            NULL,
+            NULL)
 
 The other two tables are not actually needed for this simulation. Once you have added this information to the database you should be good to go.
