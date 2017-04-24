@@ -56,14 +56,24 @@ Now we need to create the config file. Remember the config file is written in js
     {
       "cmd" : true,
       "preprocessing": false,
-      "postprocessing": false,
-      "parameters":{
-        "filename":{
-        "type":"file",
-        "flag":"",
-        "order":1
+      "postprocessing": true,
+      "save_data": false,
+      "pre_params" : {
+        "outfile" : {
+          "type" : "str",
+          "flag" : "-o",
+          "order" : 1
+        }
+      },
+      "params":{
+        "filename": {
+        "type": "file",
+        "flag": "",
+        "order": 1
+        }
       }
     }
+
 
 Next we must add the parameter to the website database as well so it will show in the form. To do this you will need to interact with a few tables. These are the tables we will be interacting with:
 
