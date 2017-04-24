@@ -43,7 +43,7 @@ You may be wondering what the sudoku.css file is. This is the css that will form
     # for any file required by the html (i.e., css, javascript, img, …).
     }
   
-If our situation the required files line will read:  
+In our situation the required files line will read:  
 
     "required_files" : ["sudoku.css"]
   
