@@ -94,11 +94,12 @@ Now the first positional argument is printed instead of world. We need to add th
       "cmd" : true,
       "preprocessing": false,
       "postprocessing": false,
-      "parameters" : {
+      "save_data": false,
+      "params" : {
         "name" : {
           "type" : "str",
           "flag" : "",
-          "pos" : 1
+          "order" : 1
       }
     }
   
